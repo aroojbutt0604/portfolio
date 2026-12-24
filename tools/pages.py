@@ -3,153 +3,175 @@
 
 Run from the repo root after changing the menu, a page's sections or ASSET_VERSION:
     python3 tools/pages.py
-Content (text, numbers, images) lives in assets/js/content.js and needs no rebuild.
+Case studies, results, services, experience and images live in assets/js/content.js
+and need no rebuild.
 """
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSET_VERSION = "34"
+ASSET_VERSION = "61"
+SITE_URL = ""  # optional, e.g. "https://name.github.io/Portfolio/": used for absolute social-share image links
 
-NAV = [("index.html", "Home"), ("work.html", "Work")]
+NAV = [("index.html", "Home"), ("work.html", "Work"), ("index.html#services", "Services"),
+       ("about.html", "About"), ("about.html#experience", "Experience")]
+
+CALENDLY = "https://calendly.com/aroojb0604/30min"
+WHATSAPP = "https://wa.me/923464035389"
+EMAIL = "aroojb0604@gmail.com"
+
+ARROW = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>'
+OUT = ' target="_blank" rel="noopener"'
 
 
-ICON_THEME = ('<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/>'
-              '<path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>')
-ICON_ARROW = '<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>'
+def book(where, extra="primary"):
+    return f'<a class="btn {extra}" href="{CALENDLY}"{OUT} data-track="{where}_book_audit">Book a free audit {ARROW}</a>'
 
 
-def section(sid, label, inner, first=False, cls="s"):
-    pad = "" if first else ' style="padding-top:1rem"'
-    return f'<section class="{cls}" id="{sid}" data-label="{label}"{pad}>\n  <div class="wrap">\n{inner}\n  </div>\n</section>'
+def actions(where):
+    """The three ways to get in touch: audit call first, then WhatsApp and email."""
+    return (f'<div class="cta">{book(where)}<a class="btn" href="{WHATSAPP}"{OUT}>WhatsApp</a>'
+            f'<a class="btn" href="mailto:{EMAIL}">Email</a></div>')
 
 
-def head(eyebrow, title, text="", h1=False):
-    tag = "h1" if h1 else "h2"
+def img(slug, alt, w, h, cls="", eager=False, size="thumb"):
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    c = f' class="{cls}"' if cls else ""
+    return f'<img{c} src="assets/img/{size}/{slug}.jpg" alt="{alt}" width="{w}" height="{h}" {load}>'
+
+
+def head(kicker, title, text="", tag="h2"):
     p = f"<p>{text}</p>" if text else ""
-    eb = f'<span class="eyebrow">{eyebrow}</span>' if eyebrow else ""
-    return f'    <div class="head">{eb}<{tag}>{title}</{tag}>{p}</div>'
+    return f'<div class="head"><span class="kicker">{kicker}</span><{tag}>{title}</{tag}>{p}</div>'
 
 
-def more(href, text):
-    return f'    <div class="more-wrap"><a class="btn" href="{href}">{text} {ICON_ARROW}</a></div>'
+def section(sid, tone, inner, extra=""):
+    return f'<section class="s {tone}{extra}" id="{sid}">\n  <div class="wrap">\n{inner}\n  </div>\n</section>'
 
 
-HERO = '''<section class="hero phero" id="top" data-label="Intro">
-  <canvas id="heroFx" aria-hidden="true"></canvas>
-  <div class="wrap phero-grid">
-    <div class="phero-txt">
-      <div class="status"><b>AB</b><span id="statusText"></span><span class="dot" aria-hidden="true"></span></div>
-      <h1 class="phero-h"><span class="sr">Arooj Butt: </span>Ad spend in.<br><span class="grad">Leads, bookings and orders</span> out.</h1>
-      <p class="phero-lede" id="lede"></p>
-      <div class="cta"><a class="btn primary" href="work.html">See the case studies ''' + ICON_ARROW + '''</a><a class="btn" id="heroWa" target="_blank" rel="noopener">Ask about your ads</a></div>
-      <div class="phero-social" id="heroSocialRow" aria-label="Arooj on social media"></div>
-      <p class="phero-plats">Meta Ads · Google Ads (Search, PMax) · WhatsApp funnels · Shopify · Pakistan, US, Australia</p>
+HERO = f'''<section class="hero ivory" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <span class="kicker">Creative Performance Marketer</span>
+      <h1>Creative strategy that generates <em>10M in sales</em> in 45 days. <span class="h1-sub">Create a social media that <em>converts.</em></span></h1>
+      <p class="lede">Scroll-stopping creatives, social media strategies and performance campaigns that generate sales, enquiries and bookings.</p>
+      {actions("hero")}
     </div>
-    <figure class="phero-shot">
-      <a class="phero-frame" href="work.html#results" aria-label="See the dashboards from the ad accounts"><img src="assets/img/full/meta-visa-conversations.jpg" alt="Meta performance overview: 1,129 messaging conversations at Rs38.07 each" width="1600" height="900" fetchpriority="high"></a>
-      <figcaption><b>Rs38.07</b> per WhatsApp conversation · 1,129 conversations · 44% below Meta's peer median</figcaption>
-      <div class="chip-float c1"><b>692</b><span>Google Ads conversions</span></div>
-      <div class="chip-float c2"><b>~800</b><span>orders in 2 months</span></div>
-    </figure>
-  </div>
-</section>
-
-<section class="s" style="padding-top:0" aria-label="Key results">
-  <div class="wrap"><div class="proof pstrip" id="proof"></div></div>
-</section>'''
-
-ABOUT = '''<section class="s" id="about" data-label="About" style="padding-top:1rem">
-  <div class="wrap about">
-    <div>
-      <div class="head"><span class="eyebrow">About</span><h2>Growth that shows up in the numbers</h2></div>
-      <div id="aboutText"></div>
-      <h3 class="svc-head" id="services">What I do</h3>
-      <div class="svc-list" id="svcList"></div>
-    </div>
-    <div class="about-side">
-      <div class="portrait"><img id="portrait" alt="Portrait of Arooj Butt" width="560" height="560" loading="lazy"></div>
-      <dl class="facts" id="facts"></dl>
+    <div class="stage">
+      <span class="chrome" aria-hidden="true"></span>
+      <div class="plane mid">{img("portrait", "Arooj Butt checking her phone at a cafe table", 560, 560, eager=True, size="full")}</div>
+      <a class="plane left" href="work.html#khussa-sale" aria-label="See the Firuz New Year sale project"><video autoplay muted loop playsinline poster="assets/video/firuz-live-now.jpg" width="480" height="608" aria-label="Firuz New Year sale video: live now, up to 50% off"><source src="assets/video/firuz-live-now.mp4" type="video/mp4"></video></a>
+      <a class="plane right" href="work.html#roas-10" aria-label="See store and ad results">{img("store-1046m", "Store dashboard: total sales Rs 10.46M, 5,650 orders, 2.1% conversion rate", 640, 360, eager=True, size="full")}</a>
+      <p class="chip c1"><b>Rs 10.46M</b> total sales<small>in 45 days</small></p>
+      <p class="chip c2"><b>24.96x</b> ROAS<small>Meta Ads</small></p>
+      <p class="chip c3"><b>Rs 6.1M</b> total sales<small>another store</small></p>
     </div>
   </div>
 </section>'''
 
-CONTENTS = '''<section class="s" style="padding-top:0" aria-label="Contents">
-  <div class="wrap"><nav class="toc-box" id="tocBox" aria-label="Contents"></nav></div>
+RESULTS = section("results", "burgundy", '''    <span class="kicker">Proof</span>
+    <h2 class="giant" id="headline"></h2>
+    <dl class="figs" id="figures"></dl>''', " proof") .replace("\n</section>", '''
+  <div class="marquee shots" id="proofRow" data-speed="0.03" aria-label="Result screenshots, scrollable"></div>
+  <div class="more-wrap"><a class="btn" href="work.html#more">More results on the Work page ''' + ARROW + '''</a></div>
+</section>''')
+
+QUOTES = '''<section class="s black quotes-s" id="testimonials">
+  <div class="wrap">''' + head("Testimonials", "Said by people who <em>worked with me</em>") + '''</div>
+  <div class="marquee quotes" id="quotes" data-speed="0.025" aria-label="Testimonials, scrollable" tabindex="0"></div>
+  <div class="more-wrap">''' + book("testimonials") + '''</div>
 </section>'''
 
-CONTACT = '''<section class="s" id="contact" data-label="Contact" style="padding-top:1rem">
-  <div class="wrap">
-    <div class="contact">
+SELECTED = section("work", "ivory", head("Work", "The work that <em>did the selling</em>") + '''
+    <div class="grid cases" id="cases"></div>
+    <div class="more-wrap"><a class="btn primary" href="work.html">See all work ''' + ARROW + '''</a></div>''').replace("\n</section>", '''
+  <div class="marquee creatives" id="creativeReel" aria-label="Creative work, scrollable"></div>
+</section>''')
+
+SERVICES = section("services", "blush", head("The offer", "Want more buyers? <em>Start here.</em>", "Three services. Take one, or run all three as one system: creative brings attention, social builds trust, paid brings volume.") + f'''
+    <div class="services" id="svcList"></div>
+    <p class="svc-note" id="svcNote"></p>
+    <div class="more-wrap">{book("services")}</div>''')
+
+ABOUT = section("story", "ivory", '''    <div class="about">
       <div>
-        <h2>Have a campaign to grow?</h2>
-        <p>Send a message and it opens in your email app, addressed to me. Or reach me directly.</p>
-        <div class="cl" id="contactLinks"></div>
+        <span class="kicker">About</span>
+        <h1>A creative mind with a <em>performance</em> habit</h1>
+        <div id="aboutText"></div>
+        <blockquote id="philosophy"></blockquote>
+        <div class="socials" id="socials"></div>
       </div>
-      <form class="mail" id="mailForm">
-        <div><label for="fn">Your name</label><input id="fn" required maxlength="80" autocomplete="name"></div>
-        <div><label for="fe">Your email</label><input id="fe" type="email" required maxlength="120" autocomplete="email"></div>
-        <div><label for="fm">Message</label><textarea id="fm" required maxlength="1500"></textarea></div>
-        <button class="btn primary" type="submit">Send message</button>
-      </form>
+      <div class="scene" data-tilt>
+        <figure class="slab"><img src="assets/img/full/about-canva.jpg" alt="Arooj Butt at the Canva World Tour in Lahore, with three inset photos of the venue, its colourful drapes and Canva sticker sheets" width="1080" height="1350" fetchpriority="high"></figure>
+      </div>
+    </div>''')
+
+APPROACH = section("approach", "black", head("Approach", "No guessing. <em>Five steps.</em>") + '''
+    <ol class="approach" id="process"></ol>''')
+
+EXPERIENCE = section("experience", "beige", head("Experience", "Where the ideas have <em>worked</em>") + '''
+    <ol class="jobs" id="timeline"></ol>
+    <div class="extra" id="extra"></div>''')
+
+CONTACT = section("contact", "burgundy", f'''    <span class="kicker">Let's Talk</span>
+    <h2>Let's build something that <em>sells</em></h2>
+    <p>Tell me what you sell, what is stuck and what you want more of: sales, enquiries or bookings.</p>
+    {actions("contact")}
+    <p class="mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>''', " contact")
+
+CHIPS = [("all", "All"), ("ads", "Ads"), ("social", "Social"), ("branding", "Branding"), ("web", "Websites")]
+
+WORK_INTRO = '''<section class="s ivory work-intro" id="top">
+  <div class="wrap work-hero">
+    <div>
+      <span class="kicker">Work</span>
+      <h1>Every result here started with a <em>creative strategy.</em></h1>
     </div>
+    <div class="orb-scene" data-tilt aria-hidden="true"><span class="orb"></span></div>
   </div>
 </section>'''
+
+FILTERBAR = '<div class="filterbar ivory"><div class="wrap filters" id="moreFilters" role="group" aria-label="Show one type of work">' + "".join(
+    f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{v}</button>' for k, v in CHIPS) + '</div></div>'
+
+BIG = '<div id="big"></div>'
+
+MORE = section("more", "ivory", head("Everything else", "More work, <em>one place</em>") + '''
+    <div class="gallery" id="moreGrid"></div>
+    <div class="more-wrap"><button class="btn" id="moreBtn" type="button">Show more</button></div>''')
+
 
 PAGES = {
     "index.html": {
-        "nav": [("about", "About"), ("how-i-work", "How I work"), ("experience", "Experience"), ("featured", "Selected work"), ("skills", "Skills")],
-        "title": "Arooj Butt | Growth Marketing and Paid Advertising",
-        "desc": "Arooj Butt is a growth marketer running Meta Ads, Google Ads, Shopify stores, websites, AI automations, WhatsApp funnels, UGC and brand building for brands in Pakistan, the US and Australia.",
-        "body": [
-            HERO,
-            ABOUT,
-            section("how-i-work", "How I work", head("Process", "How I work",
-                    "The same five steps behind every account, refined across 20+ brands.") + '\n    <ol class="flow" id="process"></ol>', cls="s process"),
-            section("experience", "Experience", head("Experience", "Where I've done it") + '\n    <ol class="tl" id="timeline"></ol>'),
-            section("featured", "Selected work", head("Selected work", "Results that speak first",
-                    "Three of the strongest case studies and two dashboards straight from the ad accounts. The full portfolio is on the Work page.") +
-                    '\n    <div class="grid" id="cases" data-limit="3"></div>\n    <div class="results featured-proof" id="resultsWall" data-limit="2"></div>\n' +
-                    more("work.html", "See all work")),
-            section("strategy", "Audits and plans", head("Strategy", "Audits and plans",
-                    "Strategy documents written for clients. Details stay confidential, so here's what each one covered.") +
-                    '\n    <div class="grid svc" id="strategyGrid"></div>'),
-            section("skills", "Skills", head("Toolkit", "Skills") + '\n    <div class="skills" id="skillsGrid"></div>'),
-            section("education", "Education", head("", "Education and certifications") +
-                    '\n    <div class="two"><div id="edu"></div><div id="certs"></div></div>'),
-            section("leadership", "Leadership", head("Leadership", "Leading teams and events") +
-                    '\n    <div class="lead-grid" id="leadFeature"></div>\n    <div class="campus" id="campus"></div>'),
-            CONTACT,
-        ],
+        "title": "Arooj Butt | Creative Performance Marketer for Social Media and Ads",
+        "desc": "Arooj Butt creates scroll-stopping creatives, social media strategies and Meta and Google Ads campaigns that generate sales, enquiries and bookings for e-commerce and service businesses.",
+        "body": [HERO, RESULTS, QUOTES, SELECTED, SERVICES, CONTACT],
+    },
+    "about.html": {
+        "title": "About Arooj Butt | Creative Performance Marketer",
+        "desc": "Arooj Butt's story, five-step way of working and experience in performance marketing, social media and creative strategy.",
+        "body": [ABOUT, APPROACH, EXPERIENCE, CONTACT],
     },
     "work.html": {
-        "nav": [("work", "Case studies"), ("results", "Proof"), ("websites", "Websites"), ("gallery", "Creative")],
-        "title": "Work | Arooj Butt",
-        "desc": "Arooj Butt's work: case studies with results, ad account dashboards, Shopify stores and websites, and creative from carousels to brand identities.",
-        "body": [
-            section("work", "Case studies", head("Work", "Problems, fixes and results",
-                    "Case studies, dashboards from the ad accounts, live stores and websites, and creative. Open a card for the full story.", h1=True) +
-                    '\n    <div class="filters" id="caseFilters" role="group" aria-label="Filter case studies"></div>\n    <div class="grid" id="cases"></div>', first=True),
-            section("results", "Proof", head("Proof", "Straight from the ad accounts",
-                    "Unedited dashboards, cropped only to remove account details.") + '\n    <div class="results" id="resultsWall"></div>'),
-            section("websites", "Websites", head("Build", "Stores and websites I've built",
-                    "Shopify stores and websites that are live today. Open any one to see it for yourself.") +
-                    '\n    <div class="grid" id="sitesGrid"></div>'),
-            section("gallery", "Creative", head("Creative", "Carousels, ads and brand work",
-                    "Creatives I've made for clients and for my own page. Carousels open slide by slide.") +
-                    '\n    <div class="filters" id="galFilters" role="group" aria-label="Filter creative work"></div>\n    <div class="gallery" id="galleryGrid"></div>\n    <div class="more-wrap"><button class="btn" id="galMore" type="button">Show more</button></div>'),
-            CONTACT,
-        ],
+        "title": "Work and Case Studies | Arooj Butt, Creative Performance Marketer",
+        "desc": "Case studies, performance creatives, branding and social media work, Meta and Google Ads results, and Shopify stores and websites by Arooj Butt.",
+        "body": [WORK_INTRO, FILTERBAR, BIG, MORE, CONTACT],
     },
 }
 
 
 def page(name, cfg):
     body = "\n\n".join(cfg["body"])
-    links = "".join(f'<a href="{href}"' + (' aria-current="page"' if href == name else "") + f'>{label}</a>' for href, label in NAV)
-    seclinks = "".join(f'<a href="#{sid}" data-sec="{sid}">{label}</a>' for sid, label in cfg.get("nav", []))
+
+    def link(href, label):
+        cur = ' aria-current="page"' if href == name else ""
+        return f'<a href="{href}"{cur}>{label}</a>'
+
+    links = "".join(link(h, l) for h, l in NAV)
+    talk = '<a class="btn primary sm talk" href="#contact" data-track="nav_lets_talk">Let\'s Talk</a>'
+    og = SITE_URL + "assets/img/og-image.jpg"
     v = ASSET_VERSION
     return f'''<!DOCTYPE html>
-<html lang="en" data-palette="peacock" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -159,38 +181,31 @@ def page(name, cfg):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{cfg["title"]}">
 <meta property="og:description" content="{cfg["desc"]}">
-<meta property="og:image" content="assets/img/og-image.jpg">
+<meta property="og:image" content="{og}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f2f2ee">
+<meta name="theme-color" content="#F7F1E8">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v={v}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v={v}">
 </head>
 <body data-page="{name.removesuffix(".html")}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav">
-    <a class="logo" href="index.html"><i>AB</i><span>Arooj Butt</span></a>
-    <nav class="pages" aria-label="Pages">{links}</nav>
-    <nav class="sec-links" id="secLinks" aria-label="On this page">{seclinks}</nav>
-    <div class="tools">
-      <a class="btn primary sm" href="#contact">Hire me</a>
-    </div>
+    <a class="logo" href="index.html">Arooj <em>Butt</em></a>
+    <nav class="menu" id="menu" aria-label="Main">{links}</nav>
+    {talk}
+    <button class="burger" id="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
   </div>
 </header>
-
-<nav class="secnav" id="secnav" aria-label="Sections"></nav>
-<button class="secpill" id="secpill" type="button" aria-controls="secsheet" aria-expanded="false" hidden></button>
-<div class="secsheet" id="secsheet" role="dialog" aria-label="All sections" hidden><div class="toc-head"><b>Jump to</b><button type="button" id="secsheetClose">close</button></div><ol></ol></div>
-<div class="toc-backdrop" id="secBackdrop" hidden></div>
 
 <main id="main">
 {body}
 </main>
-<footer class="f"><div class="wrap"><nav class="f-links" aria-label="Footer">{links}</nav>© <span id="year"></span> Arooj Butt · Growth Marketing and Paid Advertising</div></footer>
+<footer class="f black"><div class="wrap"><a class="logo" href="index.html">Arooj <em>Butt</em></a><nav aria-label="Footer">{links}<a href="#contact">Let's Talk</a></nav><p>© <span id="year"></span> Arooj Butt · Creative Performance Marketer</p></div></footer>
 
 <dialog id="caseModal" aria-labelledby="mTitle"><div id="caseBody"></div></dialog>
 
@@ -202,10 +217,9 @@ def page(name, cfg):
   <button class="next" type="button" aria-label="Next image" data-lb="next"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
 </dialog>
 
-<noscript><p style="text-align:center;padding:2rem">This portfolio needs JavaScript to show its work. Email <a href="mailto:aroojbutt0604@gmail.com">aroojbutt0604@gmail.com</a>.</p></noscript>
+<noscript><p style="text-align:center;padding:2rem">This portfolio needs JavaScript to show its work. Email <a href="mailto:aroojb0604@gmail.com">aroojb0604@gmail.com</a>.</p></noscript>
 <script src="assets/js/content.js?v={v}"></script>
 <script src="assets/js/main.js?v={v}"></script>
-<script src="assets/js/herofx.js?v={v}"></script>
 </body>
 </html>
 '''

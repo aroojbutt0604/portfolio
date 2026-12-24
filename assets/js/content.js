@@ -1,19 +1,14 @@
 /*
-  All site content lives here. Edit text, numbers or media in this file;
-  index.html and main.js only handle layout and behaviour.
+  All site content lives here (headlines are in tools/pages.py). Edit text, numbers or media in this file;
+  main.js only handles layout and behaviour.
   Image paths are relative to the site root: "assets/img/full/<slug>.jpg"
   with a matching 640px thumbnail in "assets/img/thumb/<slug>.jpg".
 */
 window.SITE = {
   person: {
     name: "Arooj Butt",
-    initials: "AB",
-    status: "Social Media Manager & Content Strategist at Hello Success",
-    roles: ["Meta Ads that sell", "Google Ads lead generation", "Shopify stores that convert", "AI automations and agents", "WhatsApp funnels", "UGC and creator content", "Brand building"],
-    tags: ["Growth marketing", "Performance marketing", "Social and brand"],
-    tagline: "I don't create content. I create conversations that convert.",
-    lede: "Growth marketer with five years across performance marketing, social media and brand building. I turn ad spend and content into leads, bookings and orders for brands in Pakistan, the US and Australia.",
-    email: "aroojbutt0604@gmail.com",
+    title: "Creative Performance Marketer",
+    email: "aroojb0604@gmail.com",
     phone: "+92 346 403 5389",
     phoneHref: "tel:+923464035389",
     whatsapp: "https://wa.me/923464035389",
@@ -21,138 +16,89 @@ window.SITE = {
     instagramHandle: "@marketingwithrooj",
     threads: "https://www.threads.net/@marketingwithrooj",
     linkedin: "https://www.linkedin.com/in/arooj-butt-performance-marketer/",
-    portrait: "assets/img/full/portrait.jpg",
-    heroImage: "assets/img/full/veyora-social-mockup.jpg"
+    portrait: "assets/img/full/portrait.jpg"
   },
 
+  /* Home results. Only 5M+ sales or 10x+ ROAS belong here; smaller results are on the Work page.
+     The Rs 6.1M, Rs 3.58M and Rs 2.4M figures are not from the Rs 10.46M store: never add them together. */
+  headline: { value: "Rs 10.46M", text: "total sales for one e-commerce store in 45 days" },
+  headlineFigures: [
+    ["5,650", "orders, same store and period"],
+    ["2.1%", "conversion rate"],
+    ["Rs 6.1M", "total sales and 1,499 orders, another store · 1 Sep to 29 Nov"],
+    ["24.96x", "highest ROAS · Meta Ads"]
+  ],
   proof: [
-    { value: "5", suffix: " yrs", label: "in growth and performance marketing" },
-    { value: "1,129", label: "WhatsApp conversations at Rs38 each for a visa consultancy" },
-    { value: "$16.88", label: "Google Ads cost per conversion after a 3.5x CPA gap was found" },
-    { value: "692", label: "conversions on an Australian towing Google Ads account" },
-    { value: "~800", label: "orders in 2 months for a 500k-follower skincare brand" },
-    { value: "2,000+", label: "attendees at a real estate launch event" }
+    { src: "store-1046m", value: "Rs 10.46M sales", note: "5,650 orders in 45 days" },
+    { src: "ec-roas-24", value: "24.96x ROAS", note: "49 purchases at PKR 95 each" },
+    { src: "ec-cpr-145", value: "16.42x ROAS", note: "772 purchases at PKR 146 each" },
+    { src: "ec-883", value: "14.96x ROAS", note: "883 purchases at PKR 163 each" },
+    { src: "ec-roas-14", value: "14.30x ROAS", note: "338 purchases at PKR 167 each" },
+    { src: "ec-1499", value: "Rs 6.1M sales", note: "1,499 orders, another store" }
   ],
 
-  about: [
-    "I run Meta and Google Ads, and I fix the funnel behind the ads: website conversion, bundles that raise order value, WhatsApp automation and CRM tracking.",
-    "I also build the brand and content side: UGC, creator communities, brand books and campaigns that reach beyond digital, from billboards to a 2,000-person launch event.",
-    "Behind the marketing, I build the tools it runs on: Shopify stores, websites and landing pages, plus AI automations and agentic workflows that take repetitive work off the team.",
-    "My work spans e-commerce, healthcare, real estate, education and travel. I have led teams as a senior manager and closed new clients for the agencies I worked with."
-  ],
-  facts: [
-    ["Current role", "Social Media Manager & Content Strategist"],
-    ["Agency", "Hello Success, Geelong (AU)"],
-    ["Experience", "5 years"],
-    ["Markets", "Pakistan, US, Australia"],
-    ["Industries", "E-com, lead gen, healthcare, real estate, education, travel"]
+  /* Verbatim from Arooj (24 Dec 2026). Do not edit the wording, names or titles. */
+  testimonials: [
+    {"name": "Sehar Abbas", "role": "CMO", "quote": "Working with her on creative strategy has been a great experience. She understands the audience and knows how to turn ideas into content that actually connects with people. I really liked her creative approach and attention to detail."},
+    {"name": "David R", "role": "CMO", "quote": "She brought a fresh perspective to our brand. Her ideas were creative, well-planned, and focused on what our customers would actually like. She doesn’t just focus on making things look good, but also makes sure there is a clear strategy behind them."},
+    {"name": "Muneeb G", "role": "CEO", "quote": "Her understanding of paid advertising and campaign strategy really impressed us. She regularly looks at the numbers, finds areas to improve, and makes changes based on performance. We appreciated her focus on getting better results."},
+    {"name": "Claire H", "role": "CEO", "quote": "She made managing our ad campaigns much easier. From understanding our audience to improving campaign performance, she was involved in every important step. Communication was clear, and her approach was always focused on growth."},
+    {"name": "Anne J", "role": "Founder", "quote": "She did a great job managing our social media. The content felt more organised, consistent, and aligned with our brand. She understands what makes people stop scrolling and how to create content that keeps them interested."},
+    {"name": "Jack B", "role": "Founder", "quote": "Working with her on social media was a smooth experience. She brought new content ideas, improved our online presence, and made sure our communication stayed consistent. She understands social media beyond just posting regularly."},
+    {"name": "David G", "role": "Cofounder", "quote": "She helped us improve our website content and overall design. She understood what we wanted to communicate and made everything look more clear and professional. The final result was much easier to navigate and better represented our brand."}
   ],
 
   services: [
-    { ico: "meta", color: "#0866FF", short: "Lead gen, sales and awareness with creative testing.", icon: "target", title: "Meta Ads", text: "Lead generation, e-commerce sales and awareness, with creative testing and a funnel fix behind every campaign.", c1: "#3D4FE8", c2: "#6A3DE8" },
-    { ico: "googleads", color: "#4285F4", short: "Search and PMax for calls and booked jobs.", icon: "search", title: "Google Ads", text: "Search and Performance Max for local service businesses where the goal is calls and booked jobs.", c1: "#6A3DE8", c2: "#E83D8A" },
-    { ico: "funnel", color: "#E83D8A", short: "Landing pages, bundles, WhatsApp and CRM tracking.", icon: "funnel", title: "Funnels and CRO", text: "Website conversion, bundles that raise order value, WhatsApp automation and Google Sheets CRM tracking.", c1: "#E83D8A", c2: "#E8803D" },
-    { ico: "instagram", color: "#E4405F", short: "Calendars, Reel scripts, UGC and creator communities.", icon: "play", title: "Social and content", text: "Content calendars, Reel scripts, UGC programmes and creator communities built around the brand.", c1: "#07987F", c2: "#3D8EE8" },
-    { ico: "palette", color: "#8A5CF6", short: "Brand books, identity and campaigns beyond digital.", icon: "spark", title: "Brand building", text: "Brand books, identity guides and campaigns beyond digital: events, outdoor, flyers and PR.", c1: "#3D8EE8", c2: "#3D4FE8" },
-    { ico: "chart", color: "#07987F", short: "Account audits, competitor research, 90-day plans.", icon: "chart", title: "Strategy and audits", text: "Account audits, competitor research and launch plans with a clear 90-day roadmap.", c1: "#E8803D", c2: "#07987F" },
-    { ico: "shopify", color: "#7AB55C", short: "Stores built to sell, with offers and COD.", icon: "bag", title: "Shopify stores", text: "Stores built to sell: product and collection setup, bundles, offers, WhatsApp ordering and cash on delivery.", c1: "#5E8E3E", c2: "#07987F" },
-    { ico: "code", color: "#3D8EE8", short: "Websites and landing pages built around one action.", icon: "monitor", title: "Website development", text: "Business websites and landing pages on WordPress or custom builds, designed around one clear action.", c1: "#3D4FE8", c2: "#3D8EE8" },
-    { ico: "bot", color: "#A855F7", short: "Automations and agentic workflows for repetitive work.", icon: "bot", title: "AI automations and agents", text: "WhatsApp and CRM automations, AI content systems and agentic workflows that handle repetitive marketing tasks.", c1: "#6A3DE8", c2: "#07987F" }
+    { title: "Performance Creatives", lede: "Your ad has one job: stop the thumb, then make the offer obvious.", art: "reflect-teaser", items: ["Creative strategy", "Ad creatives", "Hooks and copywriting", "UGC concepts", "Visual storytelling", "Creative testing"] },
+    { title: "Social Media Management", lede: "Likes don't pay rent. We build a feed that gets people to message you.", art: "reflect-grid", items: ["Social media strategy", "Content calendars", "Social media management", "Organic engagement", "Brand communication", "Enquiry generation"] },
+    { title: "Paid Acquisition", lede: "Money in, customers out. Track it, cut the waste, feed the winners.", art: "ec-cpr-145", items: ["Meta Ads", "Google Ads", "Campaign strategy", "Audience research", "Conversion optimisation", "Reporting"] }
   ],
+  servicesNote: "Need the destination too? I also build Shopify stores, landing pages and WhatsApp automations.",
 
   process: [
-    { title: "Research", text: "Audience, competitors and the account's real numbers." },
-    { title: "Strategy", text: "Funnel, offer and the one metric that matters." },
-    { title: "Content", text: "Hooks, UGC and creatives built to be tested." },
-    { title: "Paid ads", text: "Campaigns structured around the funnel, not the boost button." },
-    { title: "Optimisation", text: "Kill losers, scale winners, fix the leaks." }
+    { title: "Research", text: "Your audience, your competitors and the account's real numbers." },
+    { title: "Strategy", text: "The funnel, the offer and the one metric that matters." },
+    { title: "Creative", text: "Hooks, UGC and visuals built to be tested." },
+    { title: "Execution", text: "Campaigns and content calendars go live, tracked from day one." },
+    { title: "Optimisation", text: "Cut what loses, scale what wins, fix the leaks." }
   ],
+
+  about: [
+    "I'm Arooj, a creative performance marketer. I make the content people stop for, then run and fix the funnel behind it: ads, website conversion, bundles, WhatsApp follow-up and tracking.",
+    "I've worked across e-commerce, healthcare, real estate, education and travel, with brands in Pakistan, the US and Australia."
+  ],
+  philosophy: "I don't create content. I create conversations that convert.",
 
   experience: [
-    {
-      when: "Ongoing", now: true,
-      role: "Social Media Manager & Content Strategist",
-      org: "Hello Success (Geelong, Australia) and freelance",
-      points: [
-        "Restructured Quantum Telehealth's Meta funnel, ran content calendars and planned the launch of a new bulk-billing GP clinic",
-        "Google Ads lead generation for Fastway Cash Car, Cirque, a junk car removal business and Tow Truck Melbourne",
-        "Strategy and creative for Clinicalscope, CircVas Doctor and Education Drive Consultants, plus the agency's 90-day scale-up plan",
-        "Freelance: Meta Ads for ABPL's expos and conferences, and launch creatives for RK Foods"
-      ],
-      chips: ["Quantum Telehealth", "Clinicalscope", "CircVas", "Google Ads", "Meta Ads"]
-    },
-    {
-      when: "2025 to 2026",
-      role: "Performance Marketer and Content Creator",
-      org: "Advortex (agency)",
-      points: [
-        "Automated a WhatsApp lead funnel for a study-abroad client: 500 conversations in 1.5 weeks",
-        "Sent Umrah travel ads straight to WhatsApp, with every conversation tracked in a Google Sheets CRM",
-        "Recovered Habit Herbal from a Meta restriction to 50+ orders at PKR 250 per purchase",
-        "Ran a government-level awareness campaign across several platforms at once"
-      ],
-      chips: ["BAC", "Al Saud", "Habit Herbal", "WhatsApp automation"]
-    },
-    {
-      when: "2024 to 2025",
-      role: "Senior Marketing Manager and Sales Closer",
-      org: "Signific (agency)",
-      points: [
-        "National Hospital: social media, billboards, flyers, lab offers, a PR campaign and an online booking system",
-        "Tawa Chatkhara: a 30+ creator community and barter collaborations that roughly doubled engagement",
-        "Skin Chemistry: audit, new creatives and retargeting that ended a sales slump",
-        "Closed 3 to 4 new clients for the agency"
-      ],
-      chips: ["National Hospital", "Tawa Chatkhara", "Skin Chemistry"]
-    },
-    {
-      when: "2024 to 2025",
-      role: "Social Media Manager, Senior Manager and Manager Operations",
-      org: "Maqsood Developers, Meadow City (freelance)",
-      points: [
-        "Total social media revamp for the Meadow City housing society, led by UGC and leadership vision content",
-        "Ran a 2,000+ attendee launch ceremony for the new block that brought in bookings"
-      ],
-      chips: ["Real estate", "Events", "Operations"]
-    },
-    {
-      when: "2024 to 2025",
-      role: "Ad Creatives, UGC and Retention",
-      org: "Femine Beauty (freelance)",
-      points: [
-        "Built hair, skincare, lip and kit bundles to raise order value on a 500k-follower skincare brand",
-        "Ran the 11/11 sale with influencer and UGC creator campaigns: about 800 orders in 2 months"
-      ],
-      chips: ["E-commerce", "Bundles", "Influencers"]
-    },
-    {
-      when: "2022 to 2024",
-      role: "Social Media and Brand Lead",
-      org: "Web Vision (agency)",
-      points: [
-        "Built the agency's own brand from brand book to execution, positioned as a 360 marketing agency",
-        "Lead generation for US solar clients with Google Ads, Meta Ads and website CRO, plus e-commerce and immigration clients"
-      ],
-      chips: ["US solar", "Branding", "CRO"]
-    },
-    {
-      when: "2021 to 2022",
-      role: "Social Media Manager",
-      org: "Digital Global",
-      points: [
-        "Researched, scripted, filmed and published 3 beauty and ASMR videos a week across YouTube, Instagram and TikTok"
-      ],
-      chips: ["Short-form video", "YouTube", "TikTok"]
-    }
+    { org: "Veyora Digital", role: "Co-Founder", when: "Sep 2026 to now", text: "My agency, co-founder." },
+    { org: "Hello Success Digital", role: "Digital Marketing Manager", when: "Sep 2025 to now", text: "Content, funnels and Google Ads for health, service and education clients." },
+    { org: "Femine Beauty", role: "Social Media Content Creator", when: "Feb 2023 to now", text: "Bundles and creators: about 800 orders in two months." },
+    { org: "AdVortex", role: "Performance Marketer", when: "Jan 2025 to Feb 2026", text: "WhatsApp lead funnels for study-abroad and Umrah travel clients." },
+    { org: "Mushtaq Book Corner", role: "Marketing Specialist", when: "Jan 2022 to Jun 2025" }
   ],
+  campus: "Also: Director Marketing, UCP Photography Club (2024) · Marketing Director, UWS (2023) · Social media team, Taakra (2024) · UCP Rizq and Dramatics Club.",
 
-  /* Case studies. "filters" drive the chips above the grid.
-     caseOrder sets the display order (strongest paid-media proof first); ids not listed go last. */
-  caseOrder: ["car-removal-audit", "visa-funnel", "towing-leadgen", "quantum", "femine", "habit-herbal", "bac-whatsapp", "skin-chemistry", "towy", "meadow-city", "tawa-chatkhara", "clinicalscope", "education-drive", "hello-success-brand", "national-hospital", "web-vision", "cafe-noir", "aysh-care", "navory", "numl", "city-care"],
-  caseFilters: [
-    ["all", "All"], ["meta", "Meta Ads"], ["google", "Google Ads"], ["social", "Social and brand"], ["brand", "Branding"], ["health", "Healthcare"], ["ecom", "E-commerce"]
-  ],
+  /* Case studies. "featured" are the six big projects (home cards and the top of the Work page);
+     "show" picks the media displayed with each. caseOrder sets the display order (strongest paid-media proof first); ids not listed go last. */
+  featured: ["roas-10", "purchases-500", "khussa-sale", "reel-strategy", "visa-funnel", "education-drive"],
+  caseOrder: ["roas-10", "purchases-500", "khussa-sale", "reel-strategy", "visa-funnel", "education-drive", "towing-leadgen", "quantum", "towy", "femine", "habit-herbal", "miruzah", "reflect", "car-removal-audit", "bac-whatsapp", "skin-chemistry", "meadow-city", "tawa-chatkhara", "clinicalscope", "hello-success-brand", "national-hospital", "web-vision", "cafe-noir", "aysh-care", "navory", "numl", "city-care"],
   cases: [
+    { id: "roas-10", label: "10+ ROAS", tags: ["meta", "ecom"], client: "E-commerce · Meta Ads", title: "24.96x and 14.30x return on ad spend", summary: "Sales campaigns for website purchases, shown straight from the ad account.", cover: "ec-roas-24",
+      stats: [["24.96x", "ROAS, 49 purchases at PKR 95 each"], ["14.30x", "ROAS, 338 purchases at PKR 167 each"]],
+      actions: ["Ran sales campaigns for website purchases", "Used a creative strategy to bring down cost per result"],
+      result: "PKR 116,571 in purchases from PKR 4,671 of spend, and PKR 805,750 from PKR 56,349.",
+      show: ["ec-roas-24", "ec-roas-14"],
+      media: [{ src: "ec-roas-24", alt: "24.96x purchase ROAS: 49 website purchases at PKR 95.33 each" }, { src: "ec-roas-14", alt: "14.30x purchase ROAS: 338 website purchases at PKR 166.71 each" }] },
+    { id: "purchases-500", label: "500+ purchases", tags: ["meta", "ecom"], client: "E-commerce · Meta Ads", title: "145 PKR per result, down from 500", summary: "883 and 772 website purchases at a fraction of the old cost per result.", cover: "ec-cpr-145",
+      stats: [["883", "purchases at 14.96x ROAS"], ["772", "purchases at 16.42x ROAS"], ["145 PKR", "cost per result, from 500"]],
+      actions: ["Used a creative strategy to bring down cost per result", "Ran sales campaigns for website purchases"],
+      result: "Cost per result lowered to 145 PKR from 500, with 883 and 772 website purchases.",
+      show: ["ec-883", "ec-cpr-145"],
+      media: [{ src: "ec-883", alt: "883 website purchases at 14.96x ROAS, PKR 162.85 each" }, { src: "ec-cpr-145", alt: "772 website purchases at 16.42x ROAS, PKR 145.60 each" }, { src: "ec-campaigns", alt: "Three sales campaigns with their purchases and cost per result" }] },
+    {"id": "khussa-sale", "label": "3M+ sales", "show": ["khussa-grid", "assets/video/khussa-sale-envelope.mp4", "assets/video/khussa-sale-stack.mp4", "assets/video/khussa-sale-scroll.mp4"], "tags": ["ecom"], "client": "Firuz · khussa brand, Pakistan", "title": "A New Year sale, made to stop the scroll", "summary": "Motion creatives for a 50% off New Year sale.", "cover": "khussa-grid", "actions": ["Made motion sales creatives for the New Year sale", "Built each one around the product and a single offer: up to 50% off"], "media": [{"src": "khussa-grid", "alt": "Instagram creative grid for Firuz, a new khussa brand based in Pakistan"}, {"video": "assets/video/khussa-sale-stack.mp4", "poster": "assets/video/khussa-sale-stack.jpg", "alt": "Sales creative that generated 3M", "tall": true}, {"video": "assets/video/khussa-sale-envelope.mp4", "poster": "assets/video/khussa-sale-envelope.jpg", "alt": "New Year sale video: envelope reveal", "tall": true}, {"video": "assets/video/khussa-sale-scroll.mp4", "poster": "assets/video/khussa-sale-scroll.jpg", "alt": "New Year sale video: product scroll", "tall": true}, {"src": "khussa-sale-creative", "alt": "Sales creative that generates 3M in sales"}], "stats": [["3M", "in sales generated by the sales creative"]], "brief": "Put the New Year sale in front of people with creative that shows the product first.", "result": "The sales creative generated 3M."},
+    {"id": "miruzah", "tags": ["ecom"], "client": "Miruzah · footwear", "title": "12:12 sale creative and a feed that stays on brand", "summary": "A sale video and grid posts that keep one look across the offer.", "cover": "video:miruzah-1212", "actions": ["Made the 12:12 sale video", "Carried the sale into the Instagram grid: offer posts, product posts and a go-live post"], "media": [{"video": "assets/video/miruzah-1212.mp4", "poster": "assets/video/miruzah-1212.jpg", "alt": "Miruzah 12:12 sale video", "tall": true}, {"src": "miruzah-grid", "alt": "Minimal yet effective ! Keeping the brand’s branding and marketing it across soxial media"}, {"src": "miruzah-views", "alt": "Product and offer posts with their view counts"}], "brief": "Announce the 12:12 sale without losing the brand's look."},
+    {"id": "reflect", "tags": ["ecom"], "client": "Reflect · fashion brand", "title": "Before and after for a fashion brand", "summary": "The profile before, the grid after, and the teaser that announced what was coming.", "cover": "reflect-grid", "actions": ["Designed the teaser", "Planned a grid around one warm palette"], "media": [{"src": "reflect-profile", "alt": "Before"}, {"src": "reflect-grid", "alt": "After for a fashion brand in pakistan"}, {"src": "reflect-teaser", "alt": "Teaser: Something is coming, 26 November"}]},
+    {"id": "reel-strategy", "label": "Retail social media", "show": ["ig-641k", "reel-352k"], "tags": ["social", "ecom"], "client": "E-commerce brand · Instagram", "title": "Reel strategy that got the store seen", "summary": "Reel and account results from the brand's Instagram dashboard.", "cover": "ig-641k", "actions": ["Planned the reel strategy", "Tracked views, saves, shares and profile activity"], "media": [{"src": "ig-641k", "alt": "641k views in past 30 days for e com store’s instagram"}, {"src": "reel-352k", "alt": "Reel strategy results for a e com brand"}, {"src": "reel-112k", "alt": "Reel insights: 112,240 views"}, {"src": "ig-641k-banner", "alt": "641.9K views in the last 30 days"}], "stats": [["641K", "views in the past 30 days"]], "brief": "Get more people seeing the store's content.", "result": "641K views in the past 30 days for the e-commerce store's Instagram."},
     {
       id: "car-removal-audit", tags: ["google"], c1: "#3D4FE8", c2: "#07987F", icon: "search",
       client: "Junk Cars Removal, Sydney · via Hello Success",
@@ -176,11 +122,11 @@ window.SITE = {
     },
     {
       id: "towing-leadgen", tags: ["google"], c1: "#E8803D", c2: "#3D4FE8", icon: "phone",
-      client: "Elite Towing and car removal clients · via Hello Success",
+      client: "Elite Towing and car removal clients · Australia",
       title: "Google Ads lead generation for Australian towing",
       summary: "Local service campaigns where every conversion is a phone call or a booked pickup.",
       cover: "google-ads-elite-towing",
-      stats: [["692", "conversions, all time"], ["2.47%", "click-through rate"], ["$27.84", "cost per lead on a car removal account"]],
+      stats: [["692", "conversions, all time"], ["2.47%", "click-through rate"], ["$27.84", "cost per lead on a car removal account, via Hello Success"]],
       problem: "Local towing and car removal businesses compete on the same handful of searches, and broad match with no tracking burns budget on clicks that never call.",
       actions: [
         "Set up conversion tracking",
@@ -188,7 +134,7 @@ window.SITE = {
         "Rewrote the ad copy",
         "Switched to Target CPA once enough conversions had been recorded"
       ],
-      result: "Elite Towing's account reached 692 conversions at a 2.47% CTR. On a car removal account the work brought cost per lead to $27.84 within a month, under half the $60 to $120 industry range.",
+      result: "Elite Towing's account reached 692 conversions at a 2.47% CTR. On a car removal account, through Hello Success, the work brought cost per lead to $27.84 within a month, under half the $60 to $120 industry range.",
       flow: [["Track", "Calls and forms"], ["Tighten", "Match types, negatives"], ["Rewrite", "Ad copy"], ["Bid", "Target CPA"]],
       media: [
         { src: "google-ads-elite-towing", alt: "Google Ads overview: 3.87K clicks, 2.47% CTR, 692 conversions" },
@@ -198,7 +144,7 @@ window.SITE = {
       ]
     },
     {
-      id: "visa-funnel", tags: ["meta"], c1: "#07987F", c2: "#3D8EE8", icon: "chat",
+      id: "visa-funnel", label: "Lead generation", show: ["meta-visa-conversations"], tags: ["meta"], c1: "#07987F", c2: "#3D8EE8", icon: "chat",
       client: "Visa consultancy firm · June 2025",
       title: "From PKR 250 leads to Rs38 conversations",
       summary: "A broken instant-form funnel rebuilt around WhatsApp conversations.",
@@ -400,7 +346,7 @@ window.SITE = {
       ]
     },
     {
-      id: "education-drive", tags: ["social", "brand"], c1: "#0F4D3A", c2: "#07987F", icon: "book",
+      id: "education-drive", label: "Branding", show: ["edu-drive-brand", "edu-drive-landing"], tags: ["social", "brand"], c1: "#0F4D3A", c2: "#07987F", icon: "book",
       client: "Education Drive Consultants, Lahore · via Hello Success",
       title: "A brand identity and landing page for a study-abroad consultancy",
       summary: "From logo system to landing page to a consistent Instagram feed.",
@@ -427,7 +373,7 @@ window.SITE = {
       title: "Repositioning a boutique agency as premium",
       summary: "The agency's own Instagram and a run of lead-generating carousels.",
       cover: "hs-ig-grid",
-      brief: "Part of the agency's 90-day scale-up strategy: move Hello Success upmarket, speak to health sector clients and give the team LinkedIn and Instagram assets that bring in leads.",
+      brief: "Part of the agency's 45-day scale-up strategy: move Hello Success upmarket, speak to health sector clients and give the team LinkedIn and Instagram assets that bring in leads.",
       actions: [
         "Designed a clean, light-blue Instagram grid around performance marketing, Meta Ads, services and growth messaging",
         "Wrote and designed carousels on funnel leaks, AI and SEO, agency reporting and visibility, each ending in a clear call to action",
@@ -570,15 +516,41 @@ window.SITE = {
   ],
 
   results: [
+    {"src": "store-358m", "title": "Rs 3.58M total sales with 1,823 orders", "meta": "Another e-commerce store · 1 to 28 November 2026", "note": "2.1% conversion rate"},
+    {"src": "ec-cpr-145", "title": "Cost per result lowered to 145pkr from 500 by using a  creative strategy", "meta": "E-commerce · Meta Ads", "note": ""},
+    {"src": "ec-roas-24", "title": "Highest ROAS OF 24x by maintaining 95pkr CPR", "meta": "E-commerce · Meta Ads", "note": ""},
+    {"src": "ec-1499", "title": "Generate 1499 orders", "meta": "Another e-commerce store · 1 Sep to 29 Nov", "note": ""},
+    {"src": "ig-641k", "title": "641k views in past 30 days for e com store’s instagram", "meta": "E-commerce store · Instagram", "note": ""},
+    {"src": "ec-883", "title": "Lower cost per purchase to 162 pkr  by gaining 883 purchases", "meta": "E-commerce · Meta Ads", "note": ""},
+    {"src": "ec-gross-24m", "title": "Gross sale of 2.4M with 622 orders", "meta": "Another e-commerce store · November, month to date", "note": ""},
+    {"src": "ec-roas-14", "title": "Maintain 14x ROAS by mainting low cpr", "meta": "E-commerce · Meta Ads", "note": ""},
+    {"src": "ec-campaigns", "title": "Three sales campaigns side by side", "meta": "E-commerce · Meta Ads", "note": "772, 338 and 883 website purchases"},
+    {"src": "ec-spend-nov", "title": "Ad account overview", "meta": "1 to 28 November", "note": "Rs 1,247,773.70 total amount spent"},
+    {"src": "ig-352k", "title": "Instagram dashboard with organic results", "meta": "Instagram dashboard", "note": ""},
+    {"src": "reel-352k", "title": "Reel strategy results for a e com brand", "meta": "E-commerce brand · reel insights", "note": ""},
+    {"src": "reel-112k", "title": "112,240 views on one reel", "meta": "E-commerce brand · reel insights", "note": "Reel strategy"},
+    {"src": "ig-641k-banner", "title": "641.9K views in the last 30 days", "meta": "Instagram", "note": "Account dashboard"},
+    {"src": "ig-248k-banner", "title": "Last 30 days dashboard", "meta": "Instagram", "note": ""},
     { src: "meta-visa-conversations", title: "Meta messaging campaign", meta: "Visa consultancy · 1 to 20 June 2025", note: "1,129 conversations at Rs38.07 each" },
-    { src: "google-ads-elite-towing", title: "Google Ads overview", meta: "Elite Towing via Hello Success · Nov 2022 to Aug 2025", note: "692 conversions, 2.47% CTR" },
+    { src: "google-ads-elite-towing", title: "Google Ads overview", meta: "Elite Towing · Nov 2022 to Aug 2025", note: "692 conversions, 2.47% CTR" },
     { src: "meta-roas-14", title: "Meta sales test, 14 ad sets", meta: "E-commerce · PKR account", note: "6.75 average ROAS, best ad set 15.17" },
     { src: "meta-roas-5", title: "Meta Ramadan offer test, 5 ad sets", meta: "E-commerce · USD account", note: "11 purchases at $1.32 each, 6.06 average ROAS" }
   ],
 
-  /* Gallery. type: "carousel" items open their slides in the lightbox. */
-  galleryFilters: [["all", "All"], ["carousel", "Carousels"], ["ads", "Ad creatives"], ["branding", "Branding"], ["social", "Social grids"], ["personal", "Marketing With Rooj"], ["video", "Video"]],
+  /* Gallery. Items with slides open as carousels. On the Work page "ads", "carousel" and "video" show
+     under Ads, "social" and "personal" under Social, "branding" under Branding. */
   gallery: [
+    {"cat": "video", "video": "assets/video/khussa-sale-stack.mp4", "poster": "assets/video/khussa-sale-stack.jpg", "title": "Sales creative that generated 3M", "client": "Firuz, khussa brand"},
+    {"cat": "video", "video": "assets/video/miruzah-1212.mp4", "poster": "assets/video/miruzah-1212.jpg", "title": "12:12 sale", "client": "Miruzah"},
+    {"cat": "video", "video": "assets/video/khussa-sale-envelope.mp4", "poster": "assets/video/khussa-sale-envelope.jpg", "title": "New Year sale: envelope", "client": "Firuz, khussa brand"},
+    {"cat": "video", "video": "assets/video/khussa-sale-scroll.mp4", "poster": "assets/video/khussa-sale-scroll.jpg", "title": "New Year sale: product scroll", "client": "Firuz, khussa brand"},
+    {"cat": "ads", "src": "khussa-sale-creative", "title": "Sales creative that generates 3M in sales", "client": "Firuz, khussa brand"},
+    {"cat": "ads", "src": "reflect-teaser", "title": "Something is coming", "client": "Reflect"},
+    {"cat": "social", "src": "khussa-grid", "title": "Instagram creative grid for Firuz, a new khussa brand based in Pakistan", "client": "Firuz, khussa brand"},
+    {"cat": "social", "src": "reflect-grid", "title": "After for a fashion brand in pakistan", "client": "Reflect"},
+    {"cat": "social", "src": "miruzah-grid", "title": "Minimal yet effective ! Keeping the brand’s branding and marketing it across soxial media", "client": "Miruzah"},
+    {"cat": "social", "src": "realestate-grid", "title": "Instagram grid", "client": "Real estate brand"},
+    {"cat": "social", "src": "reflect-profile", "title": "Before", "client": "Reflect"},
     { cat: "carousel", title: "$27 a lead: car removal Google Ads", client: "Hello Success", slides: ["hs-carremoval-1", "hs-carremoval-2", "hs-carremoval-3", "hs-carremoval-4", "hs-carremoval-5"] },
     { cat: "carousel", title: "Your funnel has holes", client: "Hello Success", slides: ["hs-funnel-1", "hs-funnel-2", "hs-funnel-3", "hs-funnel-4", "hs-funnel-5"] },
     { cat: "carousel", title: "AI didn't kill SEO", client: "Hello Success", slides: ["hs-aiseo-1", "hs-aiseo-2", "hs-aiseo-3", "hs-aiseo-4", "hs-aiseo-5"] },
@@ -608,7 +580,7 @@ window.SITE = {
     { cat: "ads", src: "awk-nursing", title: "Nursing assistant admissions (Urdu)", client: "AWK Institute, Edu Hub" },
 
     { cat: "branding", src: "quantum-brand-board", title: "Brand identity", client: "Quantum Medical Centre" },
-    { cat: "branding", src: "veyora-social-mockup", title: "Social media, built to be seen", client: "Veyora" },
+    { cat: "branding", src: "veyora-social-mockup", title: "Social media, built to be seen", client: "Veyora · my agency, co-founder" },
     { cat: "branding", src: "cafe-noir-board", title: "Visual direction", client: "Cafe Noir" },
     { cat: "branding", src: "edu-drive-brand", title: "Brand identity guide", client: "Education Drive Consultants" },
     { cat: "branding", src: "edu-drive-landing", title: "Landing page", client: "Education Drive Consultants" },
@@ -621,7 +593,7 @@ window.SITE = {
     { cat: "social", src: "hs-ig-grid", title: "Instagram grid", client: "Hello Success" },
     { cat: "social", src: "lethbridge-grid", title: "Instagram grid", client: "Quantum Medical Centre" },
     { cat: "social", src: "edu-drive-grid", title: "Instagram grid", client: "Education Drive Consultants" },
-    { cat: "carousel", title: "Instagram grid redesign: new vs current", client: "NUML Lahore", square: false, slides: ["numl-grid-after", "numl-grid-before"] },
+    { cat: "social", title: "Instagram grid redesign: new vs current", client: "NUML Lahore", square: false, slides: ["numl-grid-after", "numl-grid-before"] },
     { cat: "social", src: "cafe-noir-grid", title: "Instagram grid", client: "Cafe Noir" },
     { cat: "social", src: "cafe-noir-grid-2", title: "Instagram grid, set 2", client: "Cafe Noir" },
     { cat: "social", src: "navory-grid", title: "Instagram grid", client: "Navory dental" },
@@ -644,12 +616,13 @@ window.SITE = {
     { cat: "video", video: "assets/video/tawa-chatkhara-reel.mp4", poster: "assets/video/tawa-chatkhara-reel.jpg", title: "Ramadan offer reel", client: "Tawa Chatkhara" }
   ],
 
-  /* Stores and websites. shots: image slugs (first is the cover). Empty shots shows a branded placeholder. */
+  /* Stores and websites. shots: image slugs (first is the cover). Empty shots shows a branded placeholder.
+     offline: true hides the visit link (domain did not resolve on 24 Dec 2026). */
   websites: [
     { name: "BookNow.pk", url: "https://booknowpk.myshopify.com/", platform: "Shopify store", text: "Islamic and Urdu bookstore with bilingual search, WhatsApp ordering and cash on delivery across Pakistan.", shots: ["site-booknow"] },
     { name: "Sardar Shoes", url: "https://sardarshoe.com", platform: "Shopify store", text: "Footwear store for men, women and kids, with seasonal sale campaigns and WhatsApp support.", shots: ["site-sardar"] },
     { name: "Furor Jeans", url: "https://furorjeans.com", platform: "Shopify store", text: "Western clothing, footwear and accessories store.", shots: [], c1: "#1B1B1B", c2: "#3D4FE8" },
-    { name: "Quantum Clinical Care", url: "https://quantumclinical.com.au", platform: "WordPress website", text: "Multi-clinic healthcare site with online booking, clinic pages and a telehealth service.", shots: ["site-quantum", "site-quantum-clinics"] },
+    { name: "Quantum Clinical Care", url: "https://quantumclinical.com.au", offline: true, platform: "WordPress website", text: "Multi-clinic healthcare site with online booking, clinic pages and a telehealth service.", shots: ["site-quantum", "site-quantum-clinics"] },
     { name: "Towy", url: "https://www.towy.au", platform: "Custom website", text: "Towing and roadside assistance website for an Australian car removal and towing brand.", shots: [], c1: "#1A1A1A", c2: "#E8A33D" }
   ],
 
@@ -662,24 +635,6 @@ window.SITE = {
     { icon: "spark", title: "12-month growth plan for an AI startup", client: "COPY-ME", text: "Positioning against ChatGPT and Jasper, five content pillars, a platform playbook, a PPC mix and a three-phase roadmap." }
   ],
 
-  leadership: [
-    { org: "Signific", role: "Senior Marketing Manager and sales closer", when: "2024 to 2025", text: "Managed client campaigns and closed 3 to 4 new clients." },
-    { org: "Maqsood Developers", role: "Senior Manager and Manager Operations", when: "2024 to 2025", text: "Ran operations alongside social, including a 2,000+ attendee event." },
-    { org: "UCP Photography Club", role: "Director Marketing", when: "2024", text: "" },
-    { org: "UWS", role: "Marketing Director", when: "2023", text: "" },
-    { org: "Taakra", role: "Social Media Team", when: "2024", text: "" },
-    { org: "Photofiesta, UCP Photography Club", role: "Marketing Team", when: "2023", text: "" },
-    { org: "UCP Rizq", role: "Iftaar Drives", when: "2024", text: "" },
-    { org: "UCP Dramatics Club", role: "Makeup Artist", when: "2023 to 2024", text: "" }
-  ],
-
-  skills: [
-    { icon: "target", title: "Paid media", items: ["Meta Ads Manager", "Google Ads (Search, PMax)", "TikTok Ads", "Retargeting", "Creative testing", "CBO and Target CPA"] },
-    { icon: "funnel", title: "Funnels and data", items: ["WhatsApp automation", "Google Sheets CRM", "Website CRO", "Bundles and AOV", "Conversion tracking", "ROAS reporting"] },
-    { icon: "play", title: "Content", items: ["Content strategy", "Short-form video", "UGC and creators", "Reel scripts", "Hooks", "Content calendars"] },
-    { icon: "bot", title: "Build and automate", items: ["Shopify", "WordPress and Elementor", "Landing pages", "WhatsApp automation", "AI content systems", "Agentic workflows"] },
-    { icon: "users", title: "Leading and delivering", items: ["Team leadership", "Client management", "Sales closing", "Event management", "Brand books"] }
-  ],
   education: [
     ["Associate Degree in Communication", "University of Central Punjab"],
     ["Associate Degree in Business Management", "NUML, Lahore"]
@@ -687,5 +642,36 @@ window.SITE = {
   certifications: [
     ["Everything You Need to Know About TikTok Marketing", "Alison"],
     ["Social Media Marketing", "HubSpot"]
-  ]
+  ],
+
+  /* Extra case study fields (by case id). cat: ads | social | branding sets which Work page button shows it. */
+  caseDetails: {
+    "roas-10": {"cat": "ads", "industry": "E-commerce", "objective": "Get more purchases for less ad money.", "concept": "Let the creative do the targeting work.", "contribution": "Creative strategy and Meta sales campaigns."},
+    "purchases-500": {"cat": "ads", "industry": "E-commerce", "objective": "Get more purchases for less ad money.", "concept": "A creative strategy to lower cost per result.", "contribution": "Creative strategy and Meta sales campaigns."},
+    "khussa-sale": {"cat": "ads", "industry": "Footwear e-commerce, Pakistan", "objective": "Drive sales for the New Year sale.", "concept": "Envelope, photo stack and product scroll: the offer arrives like something you want to open.", "contribution": "Sales creative."},
+    "miruzah": {"cat": "social", "industry": "Footwear retail and e-commerce", "objective": "Sell the 12:12 sale in store and online.", "concept": "A deep red offer block that stays put while the product changes behind it.", "contribution": "Sale video and social creative."},
+    "reflect": {"cat": "social", "industry": "Fashion, Pakistan", "objective": "Build anticipation and keep the brand consistent.", "contribution": "Social creative and grid."},
+    "reel-strategy": {"cat": "social", "industry": "E-commerce", "objective": "Grow views on the store's Instagram.", "contribution": "Reel strategy."},
+    "visa-funnel": {"cat": "ads", "industry": "Visa consultancy", "objective": "Turn paid interest into conversations that book.", "concept": "Several hooks and formats, each opening a WhatsApp chat instead of a weak instant form.", "contribution": "Rebuilt the funnel, tested the creatives and ran the campaigns."},
+    "towing-leadgen": {"cat": "ads", "industry": "Towing and car removal, Australia", "objective": "Generate phone calls and booked pickups.", "concept": "Tighter intent: rewritten search ad copy, backed by exact and phrase match and negative keywords.", "contribution": "Google Ads lead generation."},
+    "quantum": {"cat": "social", "industry": "Healthcare: telehealth and GP clinic, Australia", "objective": "Grow reach and bookings, and launch the new Lethbridge clinic.", "concept": "Human-first content: a brand face, behind the scenes, interactive stories and community posts.", "contribution": "Audit, strategy, content calendars, brand brief, reporting and the Google Ads system, through Hello Success."},
+    "towy": {"cat": "ads", "industry": "Car removal, Australia", "objective": "Reach people at the moment they decide to get rid of a car.", "concept": "One ad for each reason to sell, held together by one brand system.", "contribution": "Creative angles and the nine-ad series."},
+    "femine": {"cat": "ads", "industry": "Beauty e-commerce", "objective": "More sales and a higher order value from a large audience.", "concept": "Bundles as the offer, sold through creator and UGC content around the 11/11 sale.", "contribution": "Freelance: ad creatives, UGC and retention."},
+    "habit-herbal": {"cat": "ads", "industry": "Herbal products e-commerce", "objective": "Get advertising live again and generate website orders.", "concept": "Five creative formats tested: UGC, product information, before and after, customer journey and testimonial.", "contribution": "Account fix, website conversion work and creative testing, at Advortex."},
+    "car-removal-audit": {"cat": "ads", "industry": "Car removal, Sydney", "objective": "Find out why leads looked expensive and where the budget should go.", "contribution": "Google Ads audit and recommendations, through Hello Success."},
+    "bac-whatsapp": {"cat": "ads", "industry": "Study-abroad consultancy", "objective": "Know which leads confirm, and where they come from.", "concept": "Click-to-WhatsApp: the ad opens the conversation.", "contribution": "Campaigns and WhatsApp automation, at Advortex."},
+    "skin-chemistry": {"cat": "ads", "industry": "Skincare e-commerce", "objective": "Recover sales and win back shoppers who abandoned their cart.", "concept": "Trust first: testimonial and UGC creatives for retargeting.", "contribution": "Audit, five new creatives, bundles and retargeting, at Signific."},
+    "tawa-chatkhara": {"cat": "social", "industry": "Fast food", "objective": "Buzz and orders for the Global Village branch.", "concept": "Small creators as the voice of the brand.", "contribution": "Creator community, barter collaborations and video, at Signific."},
+    "clinicalscope": {"cat": "ads", "industry": "Clinical education, Australia", "objective": "A clear paid strategy and course creatives ready to run.", "concept": "Course ads that start with the learner's worry, such as OSCE communication stations.", "contribution": "Audit, research, strategy and creatives, through Hello Success."},
+    "meadow-city": {"cat": "social", "industry": "Real estate", "objective": "Build trust online and launch the new block.", "concept": "Residents' content up front, the leadership's vision behind it, then a live event.", "contribution": "Freelance: social media, operations and the launch event."},
+    "national-hospital": {"cat": "social", "industry": "Healthcare", "objective": "Bring in more patients and give them a reason to return.", "contribution": "Social media, outdoor, PR, lab offers and booking system support, at Signific."},
+    "education-drive": {"cat": "branding", "industry": "Study-abroad consultancy, Lahore", "objective": "Look as trustworthy as the universities it sends students to.", "concept": "One identity carried from logo system to landing page to Instagram templates.", "contribution": "Brand guide, landing page design and social templates, through Hello Success."},
+    "hello-success-brand": {"cat": "branding", "industry": "Marketing agency, Geelong", "objective": "Move the agency upmarket and bring in leads from health sector clients.", "concept": "A clean light-blue grid and educational carousels that end in a call to action.", "contribution": "Grid design, carousel writing and design, through Hello Success."},
+    "numl": {"cat": "social", "industry": "University", "objective": "Make the feed consistent and recognisable.", "concept": "A calm editorial grid in navy and cream with one type system.", "contribution": "Instagram redesign: grid, templates and highlights."},
+    "aysh-care": {"cat": "branding", "industry": "Healthcare brand", "objective": "An identity that works from an app icon to building signage.", "concept": "A figure icon that doubles as the letter Y.", "contribution": "Wordmark, icon, palette and applications."},
+    "city-care": {"cat": "branding", "industry": "Hospital, outdoor concept", "objective": "Tell passers-by who the hospital is, why to trust it and how to book.", "concept": "A short promise above a doctor and patient photo, with the appointment line at eye level.", "contribution": "Standee concept and design."},
+    "cafe-noir": {"cat": "branding", "industry": "Coffee brand", "objective": "A consistent visual direction for a calm, modern coffee brand.", "concept": "A brand that speaks in whispers: bold identity, minimal expression.", "contribution": "Visual direction and two Instagram grid sets."},
+    "navory": {"cat": "branding", "industry": "Dental clinic", "objective": "A gentle, trustworthy identity and a feed to match.", "concept": "Soft greens, cream and blue, with a Spanish-language grid.", "contribution": "Logo, palette, applications and Instagram grid."},
+    "web-vision": {"cat": "branding", "industry": "Marketing agency", "objective": "Stop looking like a traditional agency to clients and hires.", "concept": "Show the team: employee content, culture and behind the scenes.", "contribution": "Brand book through to execution."}
+  }
 };

@@ -1,93 +1,69 @@
 <!DOCTYPE html>
-<html lang="en" data-palette="peacock" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Work | Arooj Butt</title>
-<meta name="description" content="Arooj Butt's work: case studies with results, ad account dashboards, Shopify stores and websites, and creative from carousels to brand identities.">
+<title>Work and Case Studies | Arooj Butt, Creative Performance Marketer</title>
+<meta name="description" content="Case studies, performance creatives, branding and social media work, Meta and Google Ads results, and Shopify stores and websites by Arooj Butt.">
 <meta name="author" content="Arooj Butt">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Work | Arooj Butt">
-<meta property="og:description" content="Arooj Butt's work: case studies with results, ad account dashboards, Shopify stores and websites, and creative from carousels to brand identities.">
+<meta property="og:title" content="Work and Case Studies | Arooj Butt, Creative Performance Marketer">
+<meta property="og:description" content="Case studies, performance creatives, branding and social media work, Meta and Google Ads results, and Shopify stores and websites by Arooj Butt.">
 <meta property="og:image" content="assets/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f2f2ee">
+<meta name="theme-color" content="#F7F1E8">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=61" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=34">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=61">
 </head>
 <body data-page="work">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav">
-    <a class="logo" href="index.html"><i>AB</i><span>Arooj Butt</span></a>
-    <nav class="pages" aria-label="Pages"><a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a></nav>
-    <nav class="sec-links" id="secLinks" aria-label="On this page"><a href="#work" data-sec="work">Case studies</a><a href="#results" data-sec="results">Proof</a><a href="#websites" data-sec="websites">Websites</a><a href="#gallery" data-sec="gallery">Creative</a></nav>
-    <div class="tools">
-      <a class="btn primary sm" href="#contact">Hire me</a>
-    </div>
+    <a class="logo" href="index.html">Arooj <em>Butt</em></a>
+    <nav class="menu" id="menu" aria-label="Main"><a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a><a href="index.html#services">Services</a><a href="about.html">About</a><a href="about.html#experience">Experience</a></nav>
+    <a class="btn primary sm talk" href="#contact" data-track="nav_lets_talk">Let's Talk</a>
+    <button class="burger" id="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
   </div>
 </header>
 
-<nav class="secnav" id="secnav" aria-label="Sections"></nav>
-<button class="secpill" id="secpill" type="button" aria-controls="secsheet" aria-expanded="false" hidden></button>
-<div class="secsheet" id="secsheet" role="dialog" aria-label="All sections" hidden><div class="toc-head"><b>Jump to</b><button type="button" id="secsheetClose">close</button></div><ol></ol></div>
-<div class="toc-backdrop" id="secBackdrop" hidden></div>
-
 <main id="main">
-<section class="s" id="work" data-label="Case studies">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">Work</span><h1>Problems, fixes and results</h1><p>Case studies, dashboards from the ad accounts, live stores and websites, and creative. Open a card for the full story.</p></div>
-    <div class="filters" id="caseFilters" role="group" aria-label="Filter case studies"></div>
-    <div class="grid" id="cases"></div>
-  </div>
-</section>
-
-<section class="s" id="results" data-label="Proof" style="padding-top:1rem">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">Proof</span><h2>Straight from the ad accounts</h2><p>Unedited dashboards, cropped only to remove account details.</p></div>
-    <div class="results" id="resultsWall"></div>
-  </div>
-</section>
-
-<section class="s" id="websites" data-label="Websites" style="padding-top:1rem">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">Build</span><h2>Stores and websites I've built</h2><p>Shopify stores and websites that are live today. Open any one to see it for yourself.</p></div>
-    <div class="grid" id="sitesGrid"></div>
-  </div>
-</section>
-
-<section class="s" id="gallery" data-label="Creative" style="padding-top:1rem">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">Creative</span><h2>Carousels, ads and brand work</h2><p>Creatives I've made for clients and for my own page. Carousels open slide by slide.</p></div>
-    <div class="filters" id="galFilters" role="group" aria-label="Filter creative work"></div>
-    <div class="gallery" id="galleryGrid"></div>
-    <div class="more-wrap"><button class="btn" id="galMore" type="button">Show more</button></div>
-  </div>
-</section>
-
-<section class="s" id="contact" data-label="Contact" style="padding-top:1rem">
-  <div class="wrap">
-    <div class="contact">
-      <div>
-        <h2>Have a campaign to grow?</h2>
-        <p>Send a message and it opens in your email app, addressed to me. Or reach me directly.</p>
-        <div class="cl" id="contactLinks"></div>
-      </div>
-      <form class="mail" id="mailForm">
-        <div><label for="fn">Your name</label><input id="fn" required maxlength="80" autocomplete="name"></div>
-        <div><label for="fe">Your email</label><input id="fe" type="email" required maxlength="120" autocomplete="email"></div>
-        <div><label for="fm">Message</label><textarea id="fm" required maxlength="1500"></textarea></div>
-        <button class="btn primary" type="submit">Send message</button>
-      </form>
+<section class="s ivory work-intro" id="top">
+  <div class="wrap work-hero">
+    <div>
+      <span class="kicker">Work</span>
+      <h1>Every result here started with a <em>creative strategy.</em></h1>
     </div>
+    <div class="orb-scene" data-tilt aria-hidden="true"><span class="orb"></span></div>
+  </div>
+</section>
+
+<div class="filterbar ivory"><div class="wrap filters" id="moreFilters" role="group" aria-label="Show one type of work"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="ads" aria-pressed="false">Ads</button><button type="button" data-f="social" aria-pressed="false">Social</button><button type="button" data-f="branding" aria-pressed="false">Branding</button><button type="button" data-f="web" aria-pressed="false">Websites</button></div></div>
+
+<div id="big"></div>
+
+<section class="s ivory" id="more">
+  <div class="wrap">
+<div class="head"><span class="kicker">Everything else</span><h2>More work, <em>one place</em></h2></div>
+    <div class="gallery" id="moreGrid"></div>
+    <div class="more-wrap"><button class="btn" id="moreBtn" type="button">Show more</button></div>
+  </div>
+</section>
+
+<section class="s burgundy contact" id="contact">
+  <div class="wrap">
+    <span class="kicker">Let's Talk</span>
+    <h2>Let's build something that <em>sells</em></h2>
+    <p>Tell me what you sell, what is stuck and what you want more of: sales, enquiries or bookings.</p>
+    <div class="cta"><a class="btn primary" href="https://calendly.com/aroojb0604/30min" target="_blank" rel="noopener" data-track="contact_book_audit">Book a free audit <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="btn" href="https://wa.me/923464035389" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="mailto:aroojb0604@gmail.com">Email</a></div>
+    <p class="mail"><a href="mailto:aroojb0604@gmail.com">aroojb0604@gmail.com</a></p>
   </div>
 </section>
 </main>
-<footer class="f"><div class="wrap"><nav class="f-links" aria-label="Footer"><a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a></nav>© <span id="year"></span> Arooj Butt · Growth Marketing and Paid Advertising</div></footer>
+<footer class="f black"><div class="wrap"><a class="logo" href="index.html">Arooj <em>Butt</em></a><nav aria-label="Footer"><a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a><a href="index.html#services">Services</a><a href="about.html">About</a><a href="about.html#experience">Experience</a><a href="#contact">Let's Talk</a></nav><p>© <span id="year"></span> Arooj Butt · Creative Performance Marketer</p></div></footer>
 
 <dialog id="caseModal" aria-labelledby="mTitle"><div id="caseBody"></div></dialog>
 
@@ -99,9 +75,8 @@
   <button class="next" type="button" aria-label="Next image" data-lb="next"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
 </dialog>
 
-<noscript><p style="text-align:center;padding:2rem">This portfolio needs JavaScript to show its work. Email <a href="mailto:aroojbutt0604@gmail.com">aroojbutt0604@gmail.com</a>.</p></noscript>
-<script src="assets/js/content.js?v=34"></script>
-<script src="assets/js/main.js?v=34"></script>
-<script src="assets/js/herofx.js?v=34"></script>
+<noscript><p style="text-align:center;padding:2rem">This portfolio needs JavaScript to show its work. Email <a href="mailto:aroojb0604@gmail.com">aroojb0604@gmail.com</a>.</p></noscript>
+<script src="assets/js/content.js?v=61"></script>
+<script src="assets/js/main.js?v=61"></script>
 </body>
 </html>
