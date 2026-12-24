@@ -9,7 +9,7 @@ and need no rebuild.
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSET_VERSION = "62"
+ASSET_VERSION = "64"
 SITE_URL = "https://aroojbutt0604.github.io/portfolio/"  # link previews need full addresses
 
 NAV = [("index.html", "Home"), ("work.html", "Work"), ("index.html#services", "Services"),
