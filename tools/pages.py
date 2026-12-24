@@ -9,8 +9,8 @@ and need no rebuild.
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSET_VERSION = "61"
-SITE_URL = ""  # optional, e.g. "https://name.github.io/Portfolio/": used for absolute social-share image links
+ASSET_VERSION = "62"
+SITE_URL = "https://aroojbutt0604.github.io/portfolio/"  # link previews need full addresses
 
 NAV = [("index.html", "Home"), ("work.html", "Work"), ("index.html#services", "Services"),
        ("about.html", "About"), ("about.html#experience", "Experience")]
@@ -170,6 +170,7 @@ def page(name, cfg):
     talk = '<a class="btn primary sm talk" href="#contact" data-track="nav_lets_talk">Let\'s Talk</a>'
     og = SITE_URL + "assets/img/og-image.jpg"
     v = ASSET_VERSION
+    url = SITE_URL + ("" if name == "index.html" else name)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -181,7 +182,10 @@ def page(name, cfg):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{cfg["title"]}">
 <meta property="og:description" content="{cfg["desc"]}">
-<meta property="og:image" content="{og}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{og}?v={v}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F1E8">
 <meta name="color-scheme" content="light">
